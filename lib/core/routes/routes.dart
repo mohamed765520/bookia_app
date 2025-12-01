@@ -17,7 +17,7 @@ class Routes {
   static const String login = '/login';
   static const String register = '/register';
   static const String home = '/home';
-  static const String forgot_pass = '/forgot_password';
+  static const String forgotPassword = '/forgot_password';
   static const String passchange = '/pass_change';
   static const String otp = '/otp';
   static const String newpass = '/new_pass';
@@ -45,7 +45,7 @@ class Routes {
       ),
       GoRoute(path: home, builder: (context, state) => const Home()),
       GoRoute(
-        path: forgot_pass,
+        path: forgotPassword,
         builder:
             (context, state) => BlocProvider(
               create: (context) => PassCubit(),

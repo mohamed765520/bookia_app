@@ -1,4 +1,5 @@
-import 'package:bookia/features/pass_change/data/model/passParams.dart';
+import 'package:bookia/core/services/app_logger.dart';
+import 'package:bookia/features/pass_change/data/model/pass_params.dart';
 import 'package:bookia/features/pass_change/data/repo/pass_repo.dart';
 import 'package:bookia/features/pass_change/presentation/cubits/pass_state.dart';
 import 'package:flutter/cupertino.dart';
@@ -43,11 +44,11 @@ class PassCubit extends Cubit<PassState> {
     verification = verifycode;
     final response = await PassRepo.checkforgetpassword(
       params: PassParams(
-        verify_code: int.parse(verification),
+        verifyCode: int.parse(verification),
         email: emailController.text,
       ),
     );
-    print(response);
+    appLogger.d('checkforgetpassword response: $response');
     if (response != null) {
       clearAllFeilds();
       emit(PassSuccess());
@@ -61,10 +62,9 @@ class PassCubit extends Cubit<PassState> {
 
     final response = await PassRepo.resetpassword(
       params: PassParams(
-        verify_code: int.parse(verification),
-
-        new_password: passwordController.text,
-        new_password_confirmation: passwordConfirmController.text,
+        verifyCode: int.parse(verification),
+        newPassword: passwordController.text,
+        newPasswordConfirmation: passwordConfirmController.text,
       ),
     );
 

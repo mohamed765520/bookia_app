@@ -1,5 +1,6 @@
 import 'package:bookia/core/routes/navigations.dart';
 import 'package:bookia/core/routes/routes.dart';
+import 'package:bookia/core/services/app_logger.dart';
 import 'package:bookia/core/utils/app_colors.dart';
 import 'package:bookia/core/utils/text_style.dart';
 import 'package:bookia/features/pass_change/presentation/cubits/pass_cubit.dart';
@@ -135,7 +136,9 @@ class OtpVerification extends StatelessWidget {
                             cubit.formKeys[4].currentState!.validate() &&
                             cubit.formKeys[5].currentState!.validate()) {
                           //cubit.emailController.text = email;
-                          print(cubit.emailController.text);
+                          appLogger.d(
+                            'otp submit for email: ${cubit.emailController.text}',
+                          );
                           cubit.checkforgetpassword();
                         }
                       },

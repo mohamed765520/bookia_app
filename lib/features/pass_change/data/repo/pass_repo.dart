@@ -1,6 +1,7 @@
 import 'package:bookia/core/services/api_endpoint.dart';
+import 'package:bookia/core/services/app_logger.dart';
 import 'package:bookia/core/services/dio_provider.dart';
-import 'package:bookia/features/pass_change/data/model/passParams.dart';
+import 'package:bookia/features/pass_change/data/model/pass_params.dart';
 import 'package:bookia/features/pass_change/data/model/pass_respone/pass_respone.dart';
 
 class PassRepo {
@@ -17,7 +18,8 @@ class PassRepo {
       } else {
         return null;
       }
-    } on Exception catch (e) {
+    } on Exception catch (e, st) {
+      appLogger.e('forgotPassword failed', e, st);
       return null;
     }
   }
@@ -36,7 +38,8 @@ class PassRepo {
       } else {
         return null;
       }
-    } on Exception catch (e) {
+    } on Exception catch (e, st) {
+      appLogger.e('checkforgetpassword failed', e, st);
       return null;
     }
   }
@@ -44,7 +47,7 @@ class PassRepo {
   static Future<PassRespone?> resetpassword({
     required PassParams params,
   }) async {
-    print(params.toJson());
+    appLogger.d('resetpassword request: ${params.toJson()}');
     try {
       var response = await DioProvider.post(
         ApiEndpoints.resetPassword,
@@ -55,7 +58,8 @@ class PassRepo {
       } else {
         return null;
       }
-    } on Exception catch (e) {
+    } on Exception catch (e, st) {
+      appLogger.e('resetpassword failed', e, st);
       return null;
     }
   }
